@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Cliente - Embracon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .embracon-red { color: #E30613; }
+        .bg-embracon-red { background-color: #E30613; }
+        .input-group {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s;
+        }
+        .input-group:focus-within {
+            border-color: #E30613;
+            box-shadow: 0 0 0 4px rgba(227, 6, 19, 0.05);
+        }
+        .step-pill {
+            height: 4px;
+            flex: 1;
+            border-radius: 2px;
+            background-color: #e5e7eb;
+        }
+        .step-pill.active {
+            background-color: #E30613;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b px-4 py-4 sticky top-0 z-10">
+        <div class="max-w-xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                    <i data-lucide="chevron-left" class="w-6 h-6 text-gray-600"></i>
+                </a>
+                <h1 class="font-bold text-gray-800">Ficha de Cadastro</h1>
+            </div>
+            <img src="incone pequeno.png" alt="Logo" class="w-8 h-8">
+        </div>
+    </header>
+
+    <main id="main-content" class="flex-1 p-4 max-w-xl mx-auto w-full">
+        
+        <!-- Progress Steps -->
+        <div class="flex gap-2 mb-8">
+            <div class="step-pill active"></div>
+            <div class="step-pill active"></div>
+            <div id="step-3" class="step-pill"></div>
+        </div>
+
+        <div id="form-header" class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Dados Cadastrais</h2>
+            <p class="text-sm text-gray-500 mt-1">Preencha as informações abaixo para realizar sua adesão.</p>
+        </div>
+
+        <form id="registration-form" class="space-y-6 pb-24">
+            
+            <!-- Personal Info -->
+            <div class="space-y-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">Informações Pessoais</h3>
+                
+                <div class="input-group">
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Nome Completo</label>
+                    <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="Ex: Maria Silva Sauro">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">CPF</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="000.000.000-00">
+                    </div>
+                    <div class="input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Data de Nascimento</label>
+                        <input type="date" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">E-mail</label>
+                    <input type="email" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="exemplo@email.com">
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Telefone / WhatsApp</label>
+                    <input type="tel" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="(00) 00000-0000">
+                </div>
+            </div>
+
+            <!-- Address Info -->
+            <div class="space-y-4 pt-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">Endereço Residencial</h3>
+                
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="col-span-1 input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">CEP</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="00000-000">
+                    </div>
+                    <div class="col-span-2 input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Logradouro</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="Rua, Avenida, etc">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Número</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="123">
+                    </div>
+                    <div class="input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Bairro</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="Centro">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="col-span-3 input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Cidade</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="São Paulo">
+                    </div>
+                    <div class="col-span-1 input-group">
+                        <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">UF</label>
+                        <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="SP">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Info -->
+            <div class="space-y-4 pt-4">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">Dados Profissionais</h3>
+                
+                <div class="input-group">
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Profissão / Ocupação</label>
+                    <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="Ex: Analista de Sistemas">
+                </div>
+
+                <div class="input-group">
+                    <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Nome da Empresa</label>
+                    <input type="text" class="w-full text-gray-800 font-medium focus:outline-none bg-transparent" placeholder="Empresa onde trabalha">
+                </div>
+            </div>
+
+            <!-- Documents (Oculto conforme solicitado) -->
+            <div class="space-y-4 pt-4 hidden">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest px-1">Documentação Digital</h3>
+                
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center gap-2 hover:bg-gray-50 transition-colors cursor-pointer group">
+                        <div class="p-3 bg-gray-100 rounded-full group-hover:bg-red-50 transition-colors">
+                            <i data-lucide="camera" class="w-6 h-6 text-gray-400 group-hover:text-embracon-red"></i>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-700">Foto do Documento (Frente)</span>
+                        <span class="text-[10px] text-gray-400 uppercase font-bold">RG, CNH ou RNE</span>
+                    </div>
+
+                    <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 flex flex-col items-center justify-center gap-2 hover:bg-gray-50 transition-colors cursor-pointer group">
+                        <div class="p-3 bg-gray-100 rounded-full group-hover:bg-red-50 transition-colors">
+                            <i data-lucide="camera" class="w-6 h-6 text-gray-400 group-hover:text-embracon-red"></i>
+                        </div>
+                        <span class="text-sm font-semibold text-gray-700">Foto do Documento (Verso)</span>
+                        <span class="text-[10px] text-gray-400 uppercase font-bold">Obrigatório verso legível</span>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+        <!-- Success Section (Initially Hidden) -->
+        <div id="success-section" class="hidden flex flex-col items-center justify-center text-center py-12 space-y-6">
+            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                <i data-lucide="check-circle" class="w-12 h-12 text-green-500"></i>
+            </div>
+            <h2 class="text-3xl font-bold text-gray-800">Documento Finalizado</h2>
+            <p class="text-gray-500">Seu cadastro foi realizado com sucesso. Aguarde a validação.</p>
+            
+            <!-- Barra de Carregamento -->
+            <div id="loading-container" class="w-full max-w-xs mx-auto mt-6">
+                <div class="flex justify-between mb-2">
+                    <span class="text-xs font-bold text-gray-400 uppercase">Processando...</span>
+                    <span id="loading-percentage" class="text-xs font-bold text-embracon-red">0%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+                    <div id="loading-bar" class="bg-embracon-red h-full w-0 transition-all duration-300 ease-linear"></div>
+                </div>
+            </div>
+            
+            <div id="qr-code-container" class="mt-8 p-4 bg-white rounded-2xl shadow-sm border border-gray-100 hidden">
+                <p class="text-sm font-bold text-gray-400 uppercase mb-4">Seu QR Code de Acesso</p>
+                <img id="qr-code-image" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=EmbraconCadastroFinalizado" alt="QR Code" class="w-48 h-48 mx-auto">
+                <p class="mt-4 text-xs text-gray-400 italic">Escaneie para acessar seu comprovante</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Action -->
+    <footer id="main-footer" class="p-4 bg-white border-t fixed bottom-0 inset-x-0 z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <div class="max-w-xl mx-auto">
+            <button id="finish-btn" class="w-full bg-embracon-red text-white py-4 rounded-2xl font-bold shadow-lg shadow-red-200 flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+                Finalizar Cadastro
+                <i data-lucide="check" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        const finishBtn = document.getElementById('finish-btn');
+        const registrationForm = document.getElementById('registration-form');
+        const formHeader = document.getElementById('form-header');
+        const successSection = document.getElementById('success-section');
+        const mainFooter = document.getElementById('main-footer');
+        const step3 = document.getElementById('step-3');
+        const qrCodeContainer = document.getElementById('qr-code-container');
+        const loadingBar = document.getElementById('loading-bar');
+        const loadingPercentage = document.getElementById('loading-percentage');
+        const loadingContainer = document.getElementById('loading-container');
+
+        finishBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            // Hide form and show success
+            registrationForm.classList.add('hidden');
+            formHeader.classList.add('hidden');
+            mainFooter.classList.add('hidden');
+            
+            successSection.classList.remove('hidden');
+            step3.classList.add('active');
+            
+            // Re-initialize icons for the success section
+            lucide.createIcons();
+
+            // Logic for the progress bar (37 seconds)
+            const duration = 37000; // 37 seconds
+            const interval = 100; // Update every 100ms
+            let elapsed = 0;
+
+            const timer = setInterval(() => {
+                elapsed += interval;
+                const progress = Math.min((elapsed / duration) * 100, 100);
+                
+                loadingBar.style.width = `${progress}%`;
+                loadingPercentage.innerText = `${Math.round(progress)}%`;
+
+                if (elapsed >= duration) {
+                    clearInterval(timer);
+                    loadingContainer.classList.add('hidden');
+                    qrCodeContainer.classList.remove('hidden');
+                    qrCodeContainer.style.display = 'block';
+                    qrCodeContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, interval);
+        });
+    </script>
+</body>
+</html>
